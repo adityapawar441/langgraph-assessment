@@ -1,0 +1,41 @@
+# LangGraph assessment
+
+**Aditya Pawar** · Two Python workflows with executed notebooks, live provider checks and offline regression tests.
+
+| Assignment | Demonstration | Code |
+| --- | --- | --- |
+| 1. Debug the Weather Agent | [Debugging report and outputs](assignment_1/weather_agent_debug.ipynb) | [Weather Agent](assignment_1/weather_agent/) |
+| 2. Build the Stock Market Analysis Agent | [Indicators, signals and failure cases](assignment_2/stock_analysis.ipynb) | [Stock Agent](assignment_2/) |
+
+## Quick start
+
+Tested with Python 3.13. Run from the repository root in Windows PowerShell.
+
+~~~powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python assignment_1/weather_agent/main.py
+.\.venv\Scripts\python assignment_2/main.py AAPL
+.\.venv\Scripts\python -m jupyter lab
+~~~
+
+On macOS or Linux, use python3 to create the environment and .venv/bin/python for the remaining commands. Start each notebook in its own kernel from its containing folder. Run all cells in order. Saved outputs are available directly on GitHub.
+
+## Weather Agent
+
+The graph looks up approximate location from the internet connection, requests current conditions from Open-Meteo, then formats local time, temperature, wind and a weather description. The name stays local. The IP lookup uses ipapi.co, with ipwho.is as a fallback on request failures. The weather provider receives latitude and longitude. VPNs and network routing can affect the city returned. The notebook shows an illustrative location and suppresses the live location. No API keys are required.
+
+## Stock Market Analysis Agent
+
+The graph validates a ticker, requests adjusted daily closing prices through yfinance, calculates the latest 10- and 20-session simple moving averages and Wilder RSI over 14 changes, then generates a report. The window spans **60 calendar days** ending today. The actual count depends on trading days. At least 20 valid observations are required.
+
+The supplied assessment omitted numerical thresholds. For this exercise, BUY requires SMA10 above SMA20 with RSI strictly between 50 and 70. SELL requires SMA10 below SMA20 with RSI strictly between 30 and 50. Other cases produce HOLD. These labels are illustrative and have no demonstrated predictive value.
+
+## Tests
+
+~~~powershell
+.\.venv\Scripts\python assignment_1/weather_agent/test_weather.py
+.\.venv\Scripts\python assignment_2/test_stock.py
+~~~
+
+The 17 tests use mock responses. They cover the graph paths, state validation, weather fallback, time conversion, threshold boundaries, indicator arithmetic, ticker validation, missing prices and network failures. The CLI demonstrations require internet access. No live service is needed for the test suites.

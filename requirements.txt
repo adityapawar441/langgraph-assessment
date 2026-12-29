@@ -1,0 +1,5 @@
+-r assignment_1/weather_agent/requirements.txt
+-r assignment_2/requirements.txt
+ipykernel==7.4.0
+jupyterlab==4.7.0
+nbclient==0.11.0
