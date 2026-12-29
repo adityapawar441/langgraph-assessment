@@ -3,9 +3,9 @@
   "name": "a0120bf2e28855f6b4c7",
   "position": {
     "x": 372,
-    "y": 211,
+    "y": 176,
     "width": 342,
-    "height": 111,
+    "height": 96,
     "z": 7000,
     "tabOrder": 7000
   },
@@ -27,7 +27,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#E3F6F1'"
                     }
                   }
                 }
@@ -98,7 +98,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1464AD'"
+                      "Value": "'#007766'"
                     }
                   }
                 }

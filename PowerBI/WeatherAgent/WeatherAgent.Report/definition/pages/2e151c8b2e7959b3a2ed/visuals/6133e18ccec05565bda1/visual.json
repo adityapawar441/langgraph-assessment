@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "6133e18ccec05565bda1",
   "position": {
-    "x": 510,
-    "y": 334,
-    "width": 912,
-    "height": 359,
-    "z": 11000,
-    "tabOrder": 11000
+    "x": 496,
+    "y": 592,
+    "width": 926,
+    "height": 292,
+    "z": 13000,
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "tableEx",
@@ -100,7 +100,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Local observations and agent output'"
+                  "Value": "'Hourly readings and classifications'"
                 }
               }
             },

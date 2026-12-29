@@ -3,14 +3,14 @@
   "name": "bb1c41a5e0e75138959e",
   "position": {
     "x": 18,
-    "y": 334,
-    "width": 480,
-    "height": 359,
+    "y": 284,
+    "width": 740,
+    "height": 296,
     "z": 10000,
     "tabOrder": 10000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "columnChart",
     "visualContainerObjects": {
       "background": [
         {
@@ -100,7 +100,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Agent temperature classifications'"
+                  "Value": "'Temperature bands by city'"
                 }
               }
             },
@@ -148,7 +148,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -156,6 +156,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Top'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -171,6 +178,13 @@
                   "Value": "true"
                 }
               }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -184,6 +198,13 @@
                   "Value": "true"
                 }
               }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -191,17 +212,207 @@
       "dataPoint": [
         {
           "properties": {
-            "defaultColor": {
+            "fill": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1464AD'"
+                      "Value": "'#345A9C'"
                     }
                   }
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Readings"
+                          }
+                        },
+                        "Property": "Temperature band"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Cold'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#459DC1'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Readings"
+                          }
+                        },
+                        "Property": "Temperature band"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Cool'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#108378'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Readings"
+                          }
+                        },
+                        "Property": "Temperature band"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Comfortable'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DA8422'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Readings"
+                          }
+                        },
+                        "Property": "Temperature band"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Warm'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#B83E43'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "Readings"
+                          }
+                        },
+                        "Property": "Temperature band"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Hot'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
           }
         }
       ]
@@ -215,14 +426,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Readings"
+                      "Entity": "Locations"
                     }
                   },
-                  "Property": "Temperature band"
+                  "Property": "City"
                 }
               },
-              "queryRef": "Readings.Temperature band",
-              "nativeQueryRef": "Temperature band",
+              "queryRef": "Locations.City",
+              "nativeQueryRef": "City",
               "active": true
             }
           ]
@@ -244,6 +455,25 @@
               "nativeQueryRef": "Observations"
             }
           ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Readings"
+                    }
+                  },
+                  "Property": "Temperature band"
+                }
+              },
+              "queryRef": "Readings.Temperature band",
+              "nativeQueryRef": "Temperature band",
+              "active": true
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -253,10 +483,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Readings"
+                    "Entity": "Locations"
                   }
                 },
-                "Property": "Temperature band"
+                "Property": "City"
               }
             },
             "direction": "Ascending"

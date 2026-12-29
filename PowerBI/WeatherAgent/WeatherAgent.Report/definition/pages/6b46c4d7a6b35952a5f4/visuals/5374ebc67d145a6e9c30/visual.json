@@ -5,7 +5,7 @@
     "x": 18,
     "y": 14,
     "width": 1404,
-    "height": 90,
+    "height": 62,
     "z": 1000,
     "tabOrder": 1000
   },
@@ -97,24 +97,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Weather agent   /   A day in four cities",
+                    "value": "WEATHER AGENT    /    01   Hourly conditions         |         SIMULATED     15 JAN 2026",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "22pt",
+                      "fontSize": "18pt",
                       "fontWeight": "bold",
-                      "color": "#FFFFFF"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "MOCK DATA     •     15 January 2026     /     Compare 24 local hours under three simulated weather patterns.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "fontWeight": "normal",
                       "color": "#FFFFFF"
                     }
                   }

@@ -4,7 +4,7 @@ Open the PBIP file from the extracted folder in Power BI Desktop. Choose Home �
 
 ## Demonstration
 
-The snapshot comes from the Weather Agent simulation in build_dashboards.py. No IP address or API credential is stored. The model has one row for each city × scenario × local hour. Static narrative values refer to the full sample unless a selection is named.
+The snapshot comes from the Weather Agent simulation in build_dashboards.py. No IP address or API credential is stored. The model has one row for each city × scenario × local hour. Select a sky condition in the ring chart or a temperature band in the treemap to explore the matching readings. Select it again to clear the selection.
 
 1. Clear all filters. Check 288 readings, including 23 hot observations.
 2. Select Pune, Fair and 14:00. The mean temperature should read 33.8°C. Switch to Windy to compare.
