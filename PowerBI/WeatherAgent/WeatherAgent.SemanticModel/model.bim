@@ -1,0 +1,324 @@
+{
+  "name": "WeatherAgent",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Locations",
+        "lineageTag": "0ff66985-8df8-5d87-bfe2-088da21f7bf5",
+        "columns": [
+          {
+            "name": "CityKey",
+            "dataType": "int64",
+            "sourceColumn": "CityKey",
+            "summarizeBy": "none",
+            "lineageTag": "6a22a94b-b979-5689-93f6-949398852b13",
+            "isHidden": true,
+            "formatString": "0"
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "summarizeBy": "none",
+            "lineageTag": "4d78786b-bfbc-52d0-9cc4-8b231deb6c2f"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Locations",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Packed = Binary.FromText(\"i4421FFyKU1KzFSK1Yk20lHyyc9Lyc8DcYx1lPxSyxUi84uyQVwTHaWA0rxUpdhYAA==\", BinaryEncoding.Base64),",
+                "    Records = Json.Document(Binary.Decompress(Packed, Compression.Deflate)),",
+                "    Source = Table.FromRows(Records, {\"CityKey\", \"City\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"CityKey\", Int64.Type}, {\"City\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Conditions",
+        "lineageTag": "51b4848f-b371-50c1-ac69-0527ebb88148",
+        "columns": [
+          {
+            "name": "WeatherKey",
+            "dataType": "int64",
+            "sourceColumn": "WeatherKey",
+            "summarizeBy": "none",
+            "lineageTag": "31de49a6-cd67-5c28-8378-b458da0532bf",
+            "isHidden": true,
+            "formatString": "0"
+          },
+          {
+            "name": "Scenario",
+            "dataType": "string",
+            "sourceColumn": "Scenario",
+            "summarizeBy": "none",
+            "lineageTag": "010486de-6f46-5d2e-88c3-d9f796644526"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Conditions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Packed = Binary.FromText(\"i4421FFyS8wsUorViTbSUQpKzMwDMY11lMIz81IqlWJjAQ==\", BinaryEncoding.Base64),",
+                "    Records = Json.Document(Binary.Decompress(Packed, Compression.Deflate)),",
+                "    Source = Table.FromRows(Records, {\"WeatherKey\", \"Scenario\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"WeatherKey\", Int64.Type}, {\"Scenario\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Clock",
+        "lineageTag": "445cdc51-099c-5dbc-ab7c-0e4ec09debf8",
+        "columns": [
+          {
+            "name": "HourKey",
+            "dataType": "int64",
+            "sourceColumn": "HourKey",
+            "summarizeBy": "none",
+            "lineageTag": "3b7d1172-5d92-598c-b962-f7b16a763c3a",
+            "isHidden": true,
+            "formatString": "0"
+          },
+          {
+            "name": "Local hour",
+            "dataType": "string",
+            "sourceColumn": "Local hour",
+            "summarizeBy": "none",
+            "lineageTag": "181acdc1-497e-5999-9cf9-6e01d5e5e080"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Clock",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Packed = Binary.FromText(\"PY+5DcNAEMR6UazguPrdykH9t2EC3nHGiciZk3UZ4zPG8q6zZJo3uZp3eWs+5L35lI/mSz6bb/lqfuS7meF4MjQTM6qJGt3EjXIiRzuxo57o0U/8GEACsIAUlAWkoCyo/3cLKgVlQaWgLKhfwfsF\", BinaryEncoding.Base64),",
+                "    Records = Json.Document(Binary.Decompress(Packed, Compression.Deflate)),",
+                "    Source = Table.FromRows(Records, {\"HourKey\", \"Local hour\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"HourKey\", Int64.Type}, {\"Local hour\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Readings",
+        "lineageTag": "0ca7aa8d-3850-5596-9cb4-0bb65975eede",
+        "columns": [
+          {
+            "name": "CityKey FK",
+            "dataType": "int64",
+            "sourceColumn": "CityKey FK",
+            "summarizeBy": "none",
+            "lineageTag": "e877a052-ba97-519c-8bcc-3e107e13ef0c",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "WeatherKey FK",
+            "dataType": "int64",
+            "sourceColumn": "WeatherKey FK",
+            "summarizeBy": "none",
+            "lineageTag": "63eb1edc-24cd-5102-b8c9-06487df0478a",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "HourKey FK",
+            "dataType": "int64",
+            "sourceColumn": "HourKey FK",
+            "summarizeBy": "none",
+            "lineageTag": "ea4c6aef-65d5-50a9-969f-3233b5f7cf37",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "Temperature",
+            "dataType": "double",
+            "sourceColumn": "Temperature",
+            "summarizeBy": "none",
+            "lineageTag": "cf1562fb-8b2d-538b-9434-c15096240edb",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Wind speed",
+            "dataType": "double",
+            "sourceColumn": "Wind speed",
+            "summarizeBy": "none",
+            "lineageTag": "cbb55d64-d032-5433-9f8d-046819e9e212",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Sky",
+            "dataType": "string",
+            "sourceColumn": "Sky",
+            "summarizeBy": "none",
+            "lineageTag": "516b9b58-c162-562c-a9ba-fa7523fa039d"
+          },
+          {
+            "name": "Temperature band",
+            "dataType": "string",
+            "sourceColumn": "Temperature band",
+            "summarizeBy": "none",
+            "lineageTag": "7ff73213-8bfe-5aa0-aa81-3f1da9a50ec8"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Readings",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Packed = Binary.FromText(\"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\", BinaryEncoding.Base64),",
+                "    Records = Json.Document(Binary.Decompress(Packed, Compression.Deflate)),",
+                "    Source = Table.FromRows(Records, {\"CityKey FK\", \"WeatherKey FK\", \"HourKey FK\", \"Temperature\", \"Wind speed\", \"Sky\", \"Temperature band\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"CityKey FK\", Int64.Type}, {\"WeatherKey FK\", Int64.Type}, {\"HourKey FK\", Int64.Type}, {\"Temperature\", type number}, {\"Wind speed\", type number}, {\"Sky\", type text}, {\"Temperature band\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Observations",
+            "expression": "COUNTROWS(Readings)",
+            "description": "One observation per city, scenario and local hour.",
+            "formatString": "#,0",
+            "lineageTag": "f62b3456-cba8-5767-91a5-8abe1c8a9bfe",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "Mean temperature",
+            "expression": "AVERAGE(Readings[Temperature])",
+            "description": "Mean of visible readings in Celsius.",
+            "formatString": "0.0\" °C\"",
+            "lineageTag": "93b68c0f-9813-5215-a171-6b9cd1580f12",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "Peak temperature",
+            "expression": "MAX(Readings[Temperature])",
+            "description": "Highest visible hourly reading.",
+            "formatString": "0.0\" °C\"",
+            "lineageTag": "c14ec126-7fae-5f54-a2fc-35be5cbf6083",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "Mean wind",
+            "expression": "AVERAGE(Readings[Wind speed])",
+            "description": "Average wind speed in km/h.",
+            "formatString": "0.0\" km/h\"",
+            "lineageTag": "85e26692-7c51-5e2f-9e87-5ed2aca95663",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "Peak wind",
+            "expression": "MAX(Readings[Wind speed])",
+            "description": "Maximum simulated wind, in km/h.",
+            "formatString": "0.0\" km/h\"",
+            "lineageTag": "52100f53-dca7-5a3e-83ab-9d149a8e0ad4",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "Temperature span",
+            "expression": "MAX(Readings[Temperature]) - MIN(Readings[Temperature])",
+            "description": "Select one city and scenario to interpret this as a daily range.",
+            "formatString": "0.0\" °C\"",
+            "lineageTag": "79c9aaa4-9247-52f7-bb78-e9fbcc5f216b",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "Hot readings",
+            "expression": "COALESCE(CALCULATE([Observations], KEEPFILTERS(Readings[Temperature] >= 32)), 0)",
+            "description": "The agent classifies readings of at least 32 degrees Celsius as hot.",
+            "formatString": "#,0",
+            "lineageTag": "4c3d6157-adc9-598e-8890-3f25439b9b51",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "Hot share",
+            "expression": "DIVIDE([Hot readings], [Observations])",
+            "description": "Fraction classified as hot. This is not a safety threshold.",
+            "formatString": "0.0%",
+            "lineageTag": "89e443f2-3789-5f49-a880-5905cdd8fa73",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "Wind vs fair",
+            "expression": "[Mean wind] - CALCULATE([Mean wind], REMOVEFILTERS(Conditions), Conditions[Scenario] = \"Fair\")",
+            "description": "Wind difference against fair conditions with other filters retained.",
+            "formatString": "+0.0\" km/h\";-0.0\" km/h\";0.0\" km/h\"",
+            "lineageTag": "2685d37f-7973-5cb5-8097-3f3e7c3a7289",
+            "displayFolder": "Analysis"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "1fb937b1-92ef-547e-8924-2a910691b261",
+        "fromTable": "Readings",
+        "fromColumn": "CityKey FK",
+        "toTable": "Locations",
+        "toColumn": "CityKey",
+        "crossFilteringBehavior": "oneDirection",
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "b11d9dec-e3de-5fdd-9577-4bd70c7b7be2",
+        "fromTable": "Readings",
+        "fromColumn": "WeatherKey FK",
+        "toTable": "Conditions",
+        "toColumn": "WeatherKey",
+        "crossFilteringBehavior": "oneDirection",
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "31feab83-04f7-503c-a08b-e03f4988cf51",
+        "fromTable": "Readings",
+        "fromColumn": "HourKey FK",
+        "toTable": "Clock",
+        "toColumn": "HourKey",
+        "crossFilteringBehavior": "oneDirection",
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

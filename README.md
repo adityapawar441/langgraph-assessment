@@ -1,5 +1,16 @@
 # LangGraph assessment
 
+## Power BI Desktop reports
+
+- **Weather Agent** · [Download the Power BI project](https://github.com/adityapawar441/langgraph-assessment/raw/refs/heads/main/PowerBI/WeatherAgent.zip) · [Walkthrough and DAX](PowerBI/WeatherAgent/Review.md)
+- **Stock Market Analysis Agent** · [Download the Power BI project](https://github.com/adityapawar441/langgraph-assessment/raw/refs/heads/main/PowerBI/StockAgent.zip) · [Walkthrough and DAX](PowerBI/StockAgent/Review.md)
+
+Extract the entire ZIP, open the **.pbip** file in a current version of Power BI Desktop and choose **Home → Refresh**. Keep the Report and SemanticModel folders beside the project file. Each report has two pages, four slicers per page, DAX measures and an embedded Power Query snapshot. No external data credentials are required.
+
+The projects have passed structural and data checks. Desktop rendering and execution of DAX still need to be verified in Power BI Desktop.
+
+## Browser version
+
 [**Weather dashboard**](https://adityapawar441.github.io/langgraph-assessment/) · [**Stock dashboard**](https://adityapawar441.github.io/langgraph-assessment/stocks.html)
 
 The dashboards replay outputs of the two LangGraph workflows using simulated inputs. They require no credentials or backend. Run `python build_dashboards.py` in the project environment to regenerate the browser files. The generation script replaces network calls with deterministic fixtures and checks output counts and signal coverage.

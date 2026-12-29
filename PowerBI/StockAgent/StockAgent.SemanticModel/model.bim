@@ -1,0 +1,349 @@
+{
+  "name": "StockAgent",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Instruments",
+        "lineageTag": "7ae3b7d9-a161-5564-b93f-333d474510e9",
+        "columns": [
+          {
+            "name": "TickerKey",
+            "dataType": "int64",
+            "sourceColumn": "TickerKey",
+            "summarizeBy": "none",
+            "lineageTag": "6102b678-c5b4-5a76-b974-4bca808bfd0c",
+            "isHidden": true,
+            "formatString": "0"
+          },
+          {
+            "name": "Ticker",
+            "dataType": "string",
+            "sourceColumn": "Ticker",
+            "summarizeBy": "none",
+            "lineageTag": "da5d1d0e-ec52-5ce2-9680-d55d3573a521"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Instruments",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Packed = Binary.FromText(\"i4421FFy9HFzVIrViTbSUXJyDQEzjXWU/PzDgMxYAA==\", BinaryEncoding.Base64),",
+                "    Records = Json.Document(Binary.Decompress(Packed, Compression.Deflate)),",
+                "    Source = Table.FromRows(Records, {\"TickerKey\", \"Ticker\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"TickerKey\", Int64.Type}, {\"Ticker\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Trends",
+        "lineageTag": "c8840462-2baa-524d-8b76-2de4957ab438",
+        "columns": [
+          {
+            "name": "TrendKey",
+            "dataType": "int64",
+            "sourceColumn": "TrendKey",
+            "summarizeBy": "none",
+            "lineageTag": "213522ef-d908-513f-88b8-677c90b7cadc",
+            "isHidden": true,
+            "formatString": "0"
+          },
+          {
+            "name": "Trend",
+            "dataType": "string",
+            "sourceColumn": "Trend",
+            "summarizeBy": "none",
+            "lineageTag": "1392c2d4-a5d9-56c2-b3e3-3696afa9468d"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Trends",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Packed = Binary.FromText(\"i4421FEKyizOzEtXitWJNgJyEvPSU0FsYx0lt8ScHLBMLAA=\", BinaryEncoding.Base64),",
+                "    Records = Json.Document(Binary.Decompress(Packed, Compression.Deflate)),",
+                "    Source = Table.FromRows(Records, {\"TrendKey\", \"Trend\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"TrendKey\", Int64.Type}, {\"Trend\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Sessions",
+        "lineageTag": "35af6d52-d9e1-52bb-8862-49bbb4fec7a5",
+        "columns": [
+          {
+            "name": "SessionKey",
+            "dataType": "int64",
+            "sourceColumn": "SessionKey",
+            "summarizeBy": "none",
+            "lineageTag": "089f1a8d-2164-51fd-a026-a778458d798e",
+            "isHidden": true,
+            "formatString": "0"
+          },
+          {
+            "name": "Trading day",
+            "dataType": "string",
+            "sourceColumn": "Trading day",
+            "summarizeBy": "none",
+            "lineageTag": "9f043e58-a41b-51c9-a23e-4528fdca1187"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sessions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Packed = Binary.FromText(\"TdK7DcQwDATRXhzbgLiUf7UY7r+NA5fAedJJ9EjqeWJdNHRsI7eh5V0fIWSFRJgVJsJeYUc4KhwId4XzCzEqXAhR4UawIwaKIQFr+J0ANk4XaONyATeMCXhlTQCsfgtieeoAWR47YJY9gln2COb0W4I5Pbr+5rmNLhOlr7KjWKgDpV8/Ufr1C8Xb0I3ibeT4St8mA6W/gFC8jYQ5vI2Eua+TMPd1EubefMIsz54wy7MnzH2dCXNd5/0B\", BinaryEncoding.Base64),",
+                "    Records = Json.Document(Binary.Decompress(Packed, Compression.Deflate)),",
+                "    Source = Table.FromRows(Records, {\"SessionKey\", \"Trading day\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"SessionKey\", Int64.Type}, {\"Trading day\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Quotes",
+        "lineageTag": "38272c6c-922a-5bfa-a3a4-1f3159e2219d",
+        "columns": [
+          {
+            "name": "TickerKey FK",
+            "dataType": "int64",
+            "sourceColumn": "TickerKey FK",
+            "summarizeBy": "none",
+            "lineageTag": "777adb51-086f-51e7-919e-abbf204c5c5d",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "TrendKey FK",
+            "dataType": "int64",
+            "sourceColumn": "TrendKey FK",
+            "summarizeBy": "none",
+            "lineageTag": "843d29f7-9e09-5d14-95f6-85d1ac08f103",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "SessionKey FK",
+            "dataType": "int64",
+            "sourceColumn": "SessionKey FK",
+            "summarizeBy": "none",
+            "lineageTag": "845d523f-5742-50d9-af05-88bfafb7468d",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "Adjusted close",
+            "dataType": "double",
+            "sourceColumn": "Adjusted close",
+            "summarizeBy": "none",
+            "lineageTag": "cafb55d0-2822-5647-860f-7218ff9e347f",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Short average",
+            "dataType": "double",
+            "sourceColumn": "Short average",
+            "summarizeBy": "none",
+            "lineageTag": "82fb8547-a900-50f1-9172-ec141e126bce",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Long average",
+            "dataType": "double",
+            "sourceColumn": "Long average",
+            "summarizeBy": "none",
+            "lineageTag": "0a81c941-9507-5f41-b34f-a17aa3a6d5b9",
+            "formatString": "0.00"
+          },
+          {
+            "name": "RSI value",
+            "dataType": "double",
+            "sourceColumn": "RSI value",
+            "summarizeBy": "none",
+            "lineageTag": "c8466b08-ae53-5768-a634-ffca0d779c88",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Signal",
+            "dataType": "string",
+            "sourceColumn": "Signal",
+            "summarizeBy": "none",
+            "lineageTag": "3489f13f-4e65-591c-8ad0-37884be435ad"
+          },
+          {
+            "name": "History size",
+            "dataType": "int64",
+            "sourceColumn": "History size",
+            "summarizeBy": "none",
+            "lineageTag": "6974eed3-ae57-586a-a05a-e0af774ad15b",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Quotes",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Packed = Binary.FromText(\"bVzLbkW7bf2Xjo0DiQ9RmhYt0EGADooOiiD//xtdi9y2tyTfBD65jsUjUXwsvvTPf/av/I/4Rwc+9OO9r99/8Kv+Ue/evv+Rr9E+vubAL3X6GL2Pr3/79//9v3/7sv6vryQoSbBPfNinW08qgb/m2u621ozeZwOJ76XyLNVcMzw/1PrP97aismT5l89PrNbx7aYDW1vfVPShYvjbieVJxSepCQ64tmPYJ2ZXidFlha8fIvYQwSptnzXyMFI0VuDrB0iv3l2aRzf8r3PlyK+P4muEJmPV432Y0T/TJg6oNmyJ68WKwLL42Eoqy+bOCv2MFV++PriK5iIqZirdTiq8hPVREhv4OKiAx93f9z3kM2MObVPmXGOEn7xdxVvJ3eEKd2mxz5zbr3DjghuYruraDYc9udVbrltJUGWW8OhGxQWXZeBTTJ0aOi4ixexpRSXq1szsy7klVZU2eqjJuBjdJXlUJ4o3i0qQl1Pm1mdi/03du84W86KiyZjl+SHtRUaT+RI4wOtI+EZbvLsOydQx7eR0LzG2EieRpGJNNioTdxBrKKSzjRlxMYZiDL2Zz7UVlZj7reunzd41mshUt35fEjah9kmOzA9us/gMvr3JQNq5G2p2o4ZcPIrcjEQxXHtS8Vk6vZbZdF/NXMGzc21J8nrWrlo79cXU+eXjAysxcEMKpsq8WLpyA2kR1gfmY70Wl82I9694SR2qpz5wrmaXqktLKzHLWIjOkyAE9neDOCa2PKH204W6sOLitNTBVlG0Eqf1ZjSo9A+tlrcwKta4jYeUTI9RVNKKrQ8l7ecfWA/YNQlvhiv3OSAUFxncsyr0qGyhFd88xpvpMGUwhrDpurCr4RfXxZKKzmS+vTdRlwpj4yTTYE4dtm2RZ5co0waDDNUCZBxCsmkYZEPD3scD4cCfQaOheyvishpC9gxY0pIKaZvq48TgrVOsZQqNdcfO/dJ8irOWu1H5eP4rRCKgEAM86w17g5Q26ddKcgSutw7WRulqjxS8IVioU1bTOWRcTF2pkc8NUWGSuaEpZPjS1mGcKWT3ubXluWsp3FBunGJAc21zSiffFE7nXtpzy1bfPpJPPLQfatNCxmprzN5mXF6J7oNXKUllPTsIed0ALLdC7kE3BuQjaIRPKlp7sfzoSQVstE06wQyYIliqAbcR0S/pzHtbiX9AJWhuQcXx1bSLwwbgAc1iN7+54bk2zwF+Wgk6zpNrlVa9DQi3LtFr7UixCc+17smKXoqAE0Bolbff4xIbenODTe+5crVdn0Al+vYriKHxSjtE0EbTuAhimcHzk58B9OWPWK7NuuP/EfjPECA4yMblr3QVIy3P1cfD0LeFjrLzStgFiCEQ0Iun1mq9l1Z5nbKl3YOHhzRx5YRQuO9rJYEAJDh/im6ACx7pw2/zhmMAV+KiAL76L43+0JD801lEADlqJVGkwfR13CdAKJ3CxMX813//4z9+GCmErw0HrLXarw1E+NvEGFgKpgAaaqeL0R+C+hAkJUn0CYJ9XgTnDpGdgC7cJEAVNPVkEAkBEj98gqHhZ4u8F4U2A0NGiEFxz5W4zQ4bWSsGjRxXwtW/jDBgWoP/7gDlHZj2QgDyVctou/j98ny/jWTugsVbkD7to1lczJ25g3jWzg16FFV8H5FiwQiYDkDYQ0rlq/6WyoePmPIXNexlOoA7tBGwqA+I9PdmfiQNUtqgtnWgMXVzHfwGMOJ1M8YIALCEJm4xcLop8kYj3Vsu3+86z7dptcFwwlJDyOAvHVj9YlivnTwfOu3kmL1/N6kaMNqw+yAGaAGrcFHUlLoSR4OYHAThaw8+NsAdJQcBW62PS8B5XKjMsG95Ok8NIXYqikGeIBuNVzKws//5z3/84809/5EOqkWb533AwB0RBdS4RZuwtcOa/3HFlBFNCEYLMOwWuEGTNBZIw1XCzCPGuHlWIqKPIRkl831tOwSnDEbNBZFXIPQiFHtO+ENnFqdqO8MfjuFr32JGUz8h+7hYyGfID5kfhtfeeTiSUb1O1WZuB6hFEOfAUAcj7IPfBL5t/vDbS58gPnlZcEBt0jER4cq9mKLuaYa4h6XnpTfZ7aTAHcB0QoMC6DDmxRziXajjLOYAtW2naoUE3xTx7dInwCoEYPRxs5vAiicqiqespzPpBOIABzgqpAv2Nvol38S+/Po6qntcG+ubyoAiAL91eoro/RLKZz9S9B51hCzgxnCVsDAwaYoAjnH2yfWRzoTOHotgoDfYQDq4TcgzYnAgaZ7KBrHAKdBp+zVjCy7iv9K1WWyBKYCJTqoEJWiu2zo9xl8fGZDTtQGv0SIhoIQsE3HgquS05vQkEMNn//5sqYRQEYMOmg1G7Bc3iIHx9cXO+D5EuhD4BSV0HQDgMcbw6xb0Yf9jolqthsHDVobDGyC+7n31fh9bS1IfhWEioTawnR+2HcIEB4LAniHRH0ijoMajQghNH57JZg0Iw+CY+4hm0l53+c0/LYDRHoAh80EVSiiBUIx32qAgFv0CW1om174d1oNICA9fcqAMVRudsaq+U34/ZB5X/ECc3ZHyTDMOBUGEjz1NXXAu8gvKf1hT8mmPoX0M5iT2G8xvxgDqg3/DqexaOxMgtVJ+qNPljl65UAKuYJLJoTJNBLHCPAVUH3P74ITwbyqJeEwhJQ2KOwym4RIzKyM7HoxyOSAIEi0+w0QwQoFrQfCgoszZZZC0BlNZb/aueR4RYYWIwHtogh/pv4axP+SwLBEkyAEkgwRsFY4J3XGAQbDAESWs06Aq/rOU4SrWAam9v3QBBnesQOwxmQ6LgR3AjOnhvPQrDwFe4kDwTFyo7wtJxXGDDTQInCui4UPvIdfcMuSdJNqW/wG1zvAZWuPR6coCfmR0u2gMri4aBptJTkBiGEE5gkWYzj4FYnuxIMgCuFcwEFrFdYijtu1DRAaE1yfQp+MmLhK5GNafd0AOgJm00YCXkBT4soVwX0HDL95hnwKvXrcnXNkmT0uv3WCh4cOxFEHleVpA3TnpCBcVY4sJwQAERu8TIPqcDc4SRgfhVbt5B1sGahRHZai4GLhviXnEjAMnWYgbccc+9eIBd9+T/8KkYbITQmFMIMGOLvxADNOX3SvBhvasxGm50sgEiC8sAuQFcT7Ql9vFPUgBtg03jm9ebyZMHmQyBcfQGXIMXeyUXo/77M7lvvhTVrLACJOVVzAG2EXz5OteOLhjBF88d6QYIU7boLYThC1AAThkxR7us8fXXPT+4EDAY5EgU04UALCZ2X7yP9a9cn7NyMsiMtsQOohoq7PDQcMS4uqVWe0/OLjy4nMXzGdhKQAiWQ9Fg7DHnLiLm2lAmnPAQXIdFRosCH+D8S9mC2Cu4OhgOBwB+k0DQgfNC+5gbXkNkiM8yCynGV2d/CVzUMWZfoGqUKygZVDoHxOwKgthyZB2yxxMHrgHdcfPpZsNBxGlV4blWMRI2JkYcM9t+AAjwQToIIgMXNFkjLPeTID0D7oA6P+g5tx6zNXO5Du3U/eA4LGEXxBtDrJV5I+Fg6cm94hbNu5RJ+B1dkEMFhNsMGkX83YEUtdQ5LgpeDgIOBAbJApyCJjQXP+4gpn7T05oz3UANtt3N2gooihAxbWEGPpm5KIkQMxACoZqOwvjFj8FCxYPoRS2BINyswYoEmIBMQY5JkNBAzGKpx/FWXiaBWf3tkU/S1MmYZFyaaoYzBZvozMGF96mt5sNAJATetiTGW2/jdQT5kIV9kdt8oS3JQBvJ8zQzK3zgx55bFY8K6xQSWfBTDIddDASOoDlOCp+ettAxGS6Tt+ZBaOjdITIHVAJVqqPmx1OdsC2gZ7uYdKkSEFQjJ4PiBmoPvrsfxGBpApDZJDCn3El8NXa1YSxHC66hTNRdHMnZYP6qkw6cD+LNwonTzzA8gU0T8a98Ec+fxbOsblLiLjA2cHld1jAMeTm6uLlrhTSPpMZLBLuEKEtmDlcHEXL/GICUGOsPIAwY0safS/UZdZ4Eq7BU1JMNhqZRs2jrLR5kZTm2LbBfCFuCXJq8Fr2Kq70h0QaTKsjWNnfJYTgwIjK8lcHJPe+wXfJFgBK1Mif1A4wInBKp/lj10CwXO9zK4hIFv2hQVZCrbnOdKu4DviqQEwN+76AmPfSm2TFn6Yob9+3lERKU7UMCCMOhVDBTs+TQNp4/CEoHJkw8hG4mpURZ0BKhABw/TrG9/HLPKdVAOLfdkHxrx6K7sLyDHyO+zoppClZaewBhJMfLU9PsQUym4xq+8m+tB4zys0k9+mPeM9A87B/uDBYwKnnmYkOcVyuA0tS4+ApEPZ5kFGIChaE7FpVVmKkD7D9mM642p3pYFh3p6zDXdl5zJ7WNvR7387CxVFhhyNEPALy2MKRjZaq2dOxpYOWPVtP9/AGGTP5DrWGzLM9ggHbycLCiJKCKCuvEDzkQhhXRrGICqQfZQupIn3BUkqwlkEm/cF0PlCNNSBiaXIzfxC/WHIC1pULh7CMR0cAuwFsBt7NcTMvEnykD6WogIXK1haBS+kNSwexYVzSSSgIB5UYXvmRUCJLjgvMpqbCRsZeA5aqvE9mSNLZl6pqqsNiX0ZnB8NaemkUwd/K62VJMb8vRnaVDDgSA5eyrGSXLktuMVez5YMa0bZQi4kJeLaxICAIdIeeRyXim8lbptbyasEZCqaz/MRuDoDOm0WSEJX2n1naEy1ZVpQlwzzL5iUq88ktyBBhbkpF2zJD5J/F+yAsUlapA6qG41zSJSlds2RsntRwgLwFpyNABEIMf1EYGbgKKTCweh8J9+IbjILQTuB0hZOFKLle9gnWAHFXJPwdwFTE9aZZX0QUFLDRg37lXjczgq3gT85dZJ4um2o6kBdEEQrkejE2v/Ub9vcSLtplSzwN1uIHq1onCwD0GG3ml+MOkxNeEox1AM88MqLQm/2aUZJn5Dhn3ikVy2kpcG1sQYOj+sMTaPI7VzNISG7tLUTYSmNhnE1JrFBfFFIUYbNBovfNpVEi5k4Ngg24QAlRhALrUuGK1ltGbliZUk5jRs+CYxiggIKn3i8OZOqg+MAGumThtL1LTHFtMHMdvhuXf5FICYyKWiOjaE8eton4HSgbTr3pvOycZooEl0L59Q3BkDNM90B/mOkGVAtBZNfa5Sa0ckMZryNS2iI4YfCcyGAwUkAEBYjYL9cALQALep5iWuYfiM7ftVM4CwRO1ttiHekPLwFch9UUQc1WHOYwVvO9/Avdmezpg1GVfpjThBe4wZU/ZZMH/mZGJr/hLNVpyYEe4rcG2B8a8hX2qRVdLxq+l6OYHg3WbGTMyfrCO48tWTEPpW0CzVcWiHmgYONehYWjM6EDeVUma945bMkaeTCQzAXgMD8yja/s6IH7Q/gFubK2V/gkq+ERzIjwy2c/j9K37CCBK+jigLSxk3mnk9zgMvja5ENPqu+e007mTmHzAs4DDHE5D9bHg2CKS1t7f33+ZkMobGTAXUP1QhnsysXbSWIrOcLOB27LtiqYQwqBRh10GN22OS7mLq6Gc+RtPx+2ZcBtsoA3DLYbdCC3F1uAEEOYOuPiXsK3lx1Z7qDJUWghPKbPm0annGgxda/F5eVJ5sEH/LICoClg356IkSqH429D63K3gIi/iU2WLbvSiHm1d79p5R1FXlff0wipW3tagsXCDDZZ9CUyPLkM2/JsDYeRkuHo134azRxjz57nO3nkVASZmyLMVARYFgPbEHFGl7hXjlSE4uUq6QeAcqJCsJNUukDQ/BIx4Eh8J7WVnkG/L4ONIOwjhREBSvNLzHtu0qPOm4dfVeZHXMz8HFsjGWpvAbJU+TrFKJfE872x5RrYghQQR6VPBs/tiG6zeE3m5Ooe31J9dC4gwmIzajSiqptn4A+kugSgy2k7ZOtBY34PsbYbe/qcZvbkI8BmpGcrATjs4MqyOsI/lqwaVJ1tZXEJpeRJrNi5l3dT97PrgegGEoTQmEjukkRJ81Wa3mZ9XMC5D3ZMDIIPP8PoLFHzch8rVuI4ssWhGUsTzDV6tz9YOihMtf95KChJyZstXv37CAMaW2W63jwNSvUqw/e2nSU1FdyCG2Nm1wuO+QeNZJ3u7FCvDiE2B8FMxxrdb7cEqBmE5iXc4zTmvhd+cG/aWPgR4NBYl8gCf3IjJQ4zaj/t8AcMMjvbi6Gr6zaiZT5HMqTPR+zDT2MO2aDtmSzhjNthYwv989g5iGUa0w2FQNrh8wNsAiZlUcNuIun2LR4bVVbdj0aW6FOCkxlg8TvP9c1gTcdvxeASce0HHGJwCQuAAAke5w+O+LfGeIaXSakarBcdtTLAREiyThnXNK+jRHWd/mh6insHIGbLKaXzD+ST4inFgz2c4TZ4YjYX9SpDYv+EzheRSSJ1C1p3Mnq1wTN3u9hR3WRewlm2Xh7/1U5TsfekGPvsgQmF/Tze1u3imXIEPH8ucpxnga3KMjX+XYMy2tgduos469QMHXOMAP7qaD3VfqZxATRxVYB1sCbvPG5/yAmRPVwPyEHBSQNumel1Zr/gFzoI9FeZRJ51ynVwyFjHMtoAtmTvqbJ21SESzP7CWsghjyxOY0llbdbaooTB3mCacJIMY0N3w4fpxYNM3UDrRsK9g8aRorLkymTFythZsfwil4TgozNzqcesBqLVLD0xU4/YS2FN4eovfkTyMSoZNQ8aL0/1tA+EGlszgHbM5CI2SYzJNGyrbQ2S48p30msu5/xFTLpPvTheOd1MOVB7R/YuZUHLlBfFcBxmRW5RaxVycjes1//+U6wfmzqyxxyigNAY1oB97Te9nmNxo7q+30MgRnqs0CubBCCxQvmBC7ZxMYcp5s4KDgVwS6okFWhyVWsB2RElA2G0+EN+4QlBBfHHIP8ya92zzBqE5/BykP9Xxv+bl5R4Fq24DJ6t7RmmgG4rUz2ZG6RZdPuDrZkMqK/u766+lmE2DHx1KoCaIJqAOmUIdFIpNkZS6amOrBW8B2BgTej1B7zYACyIuLkQycs81BsK1bQTLHPW6GgIhrIaBNGeN5HM+rYk4jD5nI6Tbf6KNf/GgTl2+ZO/N18ru5FXy866vSCx1Yey4Mj+Z50C6Crv9s1v5gC6+qKl5WXFG7Pm9nzXcmWri7AhBcQs2rzpVQ8T97i2fn9L9tNqqVAhBCILVjNGu/gE9OqR6gQl6Gu/dyagourrA//lMJ7laNZJRHPqJfPlqjkhyT6W90QIjVVn3Yx5pxjax8Vu4FfWWCLT9eMcuWSDQHaTjqzAse+gtVudJaEhWQNW72ME5NPWCTzIZJHFUGfBgob8cWmjhpH4Ew6ARKIAPbMaA+YAUMfsZkkKcU/GKH0YO+9nhkmDncJG+NbXH7yceYBMT+JvdvvWOFhr7xMYBRSa5ERatNt/8DVbOjULf5yRoV6w0M0GiMixEtyHj/vsAK6eZRos9GNaYVUZ8n3DFEM2eutEBKq3vGqFpbkP20dNeVny+gKQo7fPgIfzNAYe395eMlGUk5TditFbzobzPAuIeDL/hLD69mmaybueikTLypRwq3a2xVoInAYETWVdTAWC5UCg8qe/000rc5vwOIkZgpE/rgboFnJ/e3nN6ihknkro7SjTuuluO5nEVBCE3CF6G/EHwVFljuzi7akMUMR1iAzuPNuGVFzXbYE19zNTbnyDyHnqmqiJHIsFFUZRfiVasqhOKpFUPDn1rGMqAzcKCBcWfvN25TRMJu54nsjldINmCMEna3lt3QgMUJaloUrIZmFL9shEOSQMKGbsFetxdCxpDdSzDIqfHFt2fLJVs2ZcB5AJ3JFyNG++S+Zag/Ms1tPx0FzWSh8pWa5tAX3SU7VpW0ZFa3Ce9eGRS4PzuVg6WxrmEQvYxVeOp26FX61h+Tlz/oxl7rHFyWDuR1YVBqHdMDYA946IbRsP0pqWZ1q6trHejwjM5AOI+0sxiegnZz1bz6bFedLjQZgwSFZa0pUUcXY20EEOFol6Cz85EbkymcieON/Pwy6wVXOO8Gbw/cri8G8F7psKdr2qbZfdRvFwJ3P9HZIPXi5WDWER5snQlUs5/s9uoB3lkjssi70fIuDoZYc053j82GNNfQbk+eWRBNlTtPGWCSN/ZoLhg4AKcRPe7CJTG2LXNkuZe3Y7uUxnT23hnDtdL6dI9tKxPuPy3+ebVIVkEa6ximHG5uHGCbkckDvWEg9JDp/gjuguuBZ++D0iSBAhCnfCGdIOZ3symDNDvBxPKsfUKAkGyyOENbJm2s6csbsYQpkdOYCZdVZL/mD/FfAwH8SsNjX9ZiZOsGbKe9YTNZkhLGNm9wg8eqxEKPPiAe5xZYqtL056ynskO1lqqx7KQEyXOhKx9KIyU+FMksoa+7xTtvb1YzIeMBd2mn34bNQcF1dXsoMTFaxX0pSQLX1LrtJlKxNVHBKDa7vsAOeCVtaYuL3xHqePkpsx0xIC9uDr4OKBRVRvOr3ueD12pc65Fa0k0zSsk9AgQfL/MAacC2LVjsxm+4wlGVs7GYbWbpwLaHxU5CLC1enKSCTmPm9LeQ47X0iB1Q6OawpUUU5WcyhoZYtWSkIcTGJameiXWyLadTBaLwaV9OYO2B/X3t6ZNKbLVuvJ7lM2DJlxMvzm+MDl0cYl3YfxNQYNP8rKzvDsB4xLGIFTER58Hj5t5ZCZPFMbx9srHBWAL+Plu106AvwKz5BDMmT80JPg6tW2wKkgTgwEDPIl0SnK9Napqy0Nl3NGLYdbYNsWxFPYtnK5H6BWaelwuJTPiVA1WgJENlUqx7MswvYyrT4T8isbrfnBZt2eAwJe+Tx2eBONQmrbZR9TzBmOwaRBPMb2wkHWoHd0RzsFZ8KXTZgOuLwYp4RWTouRYE/m8U0Zyb1waBSgMmwyX3tyT7kLHDqXrmQeLNzyw3cZAnm4LthY+vGLGZ6SESPvkw8tLKaY3fbGKg14HKWos4v8IjKSyJIkMsvyrqs5q3kW0NMw+WUJlDJKs5gXy+77up7+1j0IJltqgQgYrErERQWCmcNKVJXjkRfyKbMEzAJOVgWyZ9gv/wUXj29hEM9jMQDlubYsekHkaEA47CTMgPdki7XcxehJZmvxjKRYryO9KyZ5Vfi7weriabyroUzSqTFHQhs+eMp2lNeYnIUl4JM+zPBvmVetCXqCpFrd7aG2QUKmlAF5lg+yua19wE1rlH5kp05uadRnzPV+TaUyoI19CrKY6Njy3Frz85n7zNUuDxXdamOe2HZlBCtMhG7pba2p+QG4Uiehf+XHkONdA/h6zu4KJKfZkSTXmqBnLq5W2/YSC3c1d4nmMDYfVJn8L6ttuyjmKH2+T1GLfQvo61dte3mG4QCLorgRQBOxi+Cs/Wmtlu+N7s83UKqUFoPvWkCq7GL5KjK13Fp95hs12a9kMN2MIHQeXVb6TNX7qPuC7HAckXvQTP10hACINWFNEXn2i738RiaQHoastRlPkmF+gUMGnFiA6M09G6DPxDxtmn8v2FBVivGGvqkMiAODJBmLut8k68u1SMo+OlQkdw6nsYWTYEbGRA+7XBPzTCDNOqf5TlA4MJmqQeQ424RyNCaPLn5xRyP9PXUj9KQT3A1sBiQQwAEiEzkccpKhtM1flu3hTurL0zwjnE1b7PCTo5NAnzF5psofnnjp/aTQwKizTVJGu1xcjcVnjrHYEf6wpdJkcO0c/I6ArbJxyWp/hPVZFGXxzkxMg1DRMYGbbC+ZFw8IeqsSkTJvdQjoSVYBG+fMoXosjP2xtqfIfxvdsFM+2l475pRhBopDBi5/rouTxLyZCysWtufTN/9ARViIi4J5HVYlbmWQ2pIXZ9dj9mITYNxORGf9uwect97mQOyXxZB/L7PFBoDdBOOSFvQtAAmZgjwtA+FulTVSNKVs3MhpTWMagDEA679hN4v5x/F5tGMUiXc+gu7WczAMEUBWVuwWUI6Is0f1kcwxntvZsIyz/rk6X8/zFXYTKSNr+hi4hwgLI/kwTRAWsr8jxjgVP70Xi/y1/74eSc+ZK1ghn8o+91GD3ltOqsbdieMfU9jlFDORdRh69u4qJ8rMTW7BJc5lpFPLNR4y77fBsuzLloTBXvq+jnYCfcbh8xG7By20S/x9ZKrcFZQ1h75Nb8byYF4T+YUTdsudHvLYmLDNcrFPIfvVX/lDfSbj+aBduZN8oioN0x5U6SexLLsbYWb/MI+P3Q9/1PtRRsvuXXfiaTgzPtY1LpnX8es6pN4oyJKRUVYMyB1IlrZ9rjitopawPmYUxuJCG33HhuxroQI1Zi5g524Gz7Tz3+jnkdwuOVXf86EE9soVUjlsgJao+nhERPfdXG928RkF+HgjZmx+zrTrMxmfTzI+YOW5JT6fxSL7UEId4cNpcepCZZBaBnWmOYbQKQ0r3oCBfxAImEmEEtdPmFu+HcFMvZ1F6/OWOGMnqGXbAGIrdgywi6CFHmY298OUck8y/U0GhzI2GW7ZMQ7Jm3OICTHfUQDT7ELg4ZirsM5HPpJGZwcGRKgjVOSEMdzM8YaOZvMBt02HzqWyq5Cx6XiDvMbAGBge/jw4VqQXwVGvo43c0nj3b2kSFHlB1JHdA7Imgh2IA/5/uXgVv0+D5aMz+w457taPLhHoB9wDNZwO8CI4kyBNapaK6i6F3WqIVtkShq1MYAjOCJycXnlx+T4ZH6Tc8RPIsN2E9SyOqzWa5pVvxZ7C2OpNxXoNbhuvrWfewAgWoYDmoSUcb4+57rsj+uU7n88TbsczGsaM1HxT5qkRvMH9E2reWDi7EepFuqTI1xhIhu3pWfzpfHgSLiWTt/dizcXEDpo1pP1lxfX0ArDax7b5llOVY148fh57tHp1kI1EyaWo8ho0Fi5qIiaYxzCoVjdCfvnzOmDft8CZ8f2RIWbA2VkBwwonrHYTHMkK3ouyx1PyXzkZyGeXEMsuFQNOnP4HQ6KeFax3VH3UPUlyk09PSr5PZazTx7141vOi9bxgEKbyyUBOepEbOvh0QTbb6m0Q8s1TYcc+F4vs5QPWb/laBAVtsvNUEEuPOe7TSwlqnYOZ7ryRZtVvAw+TbZ2+3q8n/Kx9niyudx6t17uXCXsoYpxSA/aCdMcc1+nleYZX6t3PVXIJVtkhz85BbZaeuh/9BVr9BfkGar1B23yPm1jmnTWKz3w/nw8J4B+Ti5+8hXy9tp751D3zzj6HVk0G7B/nEN5QpsZunng+xduKXHi9pGl8Cy+fhTQOwXNGxPsfPiyfLu0ZBebDrjue431HHJMYtITOd42YO+t+M+jhTD1cO2e9RsrXAA8tYWmDJh8S/57k/qEz8wVbqZei32Zn1Tf0Wd03Mvn8tfO//WUZfxi96t3uehl6SCkBoKjto8xDmY+FE0KE5rcZIPIln4uM7D0hqVZ17RBpjtRyjMHWLcL6PGNeZNqRs+cNAiLSqrCBFGFOAKD326oS7/b5ed7jPjwYX/oF4KReVYbYAX9myM1jWuO+0i7y7fbZTjoc/lHuE16SlTx6sds25BPpXldlF4aR2Cu5GWhkqnfwhYb+bsn7YVM9lB72POS+P8TGC3g/IVN6AgjhvU3wLdof9zd+Gc9+6od1e7YszZcFH2nmcHmMW7zzDXRLDylEnI9VGedDBcHpJ8h8Avo/OF8PlD/nzMdz+cp73/NC2CB9E4BpTiDZzfmVF8h7BBm34x11dnenYQ3m2rAfYQrh4g1hcB8J84UtarG/rGznc+FKP6UgSKs0bOsH+9f/Aw==\", BinaryEncoding.Base64),",
+                "    Records = Json.Document(Binary.Decompress(Packed, Compression.Deflate)),",
+                "    Source = Table.FromRows(Records, {\"TickerKey FK\", \"TrendKey FK\", \"SessionKey FK\", \"Adjusted close\", \"Short average\", \"Long average\", \"RSI value\", \"Signal\", \"History size\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"TickerKey FK\", Int64.Type}, {\"TrendKey FK\", Int64.Type}, {\"SessionKey FK\", Int64.Type}, {\"Adjusted close\", type number}, {\"Short average\", type number}, {\"Long average\", type number}, {\"RSI value\", type number}, {\"Signal\", type text}, {\"History size\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Signals",
+            "expression": "COUNTROWS(Quotes)",
+            "description": "One output for each ticker, trend and displayed session.",
+            "formatString": "#,0",
+            "lineageTag": "a8884a77-5722-5b64-9999-870ec0812760",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "BUY count",
+            "expression": "COALESCE(CALCULATE([Signals], KEEPFILTERS(Quotes[Signal] = \"BUY\")), 0)",
+            "description": "Counts the selected BUY signals.",
+            "formatString": "#,0",
+            "lineageTag": "26f54772-8318-5197-980a-3ba4def4e077",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "HOLD count",
+            "expression": "COALESCE(CALCULATE([Signals], KEEPFILTERS(Quotes[Signal] = \"HOLD\")), 0)",
+            "description": "Counts the selected HOLD signals.",
+            "formatString": "#,0",
+            "lineageTag": "d09381f8-6fe7-5bba-98c6-fbfbb04163cd",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "SELL count",
+            "expression": "COALESCE(CALCULATE([Signals], KEEPFILTERS(Quotes[Signal] = \"SELL\")), 0)",
+            "description": "Counts the selected SELL signals.",
+            "formatString": "#,0",
+            "lineageTag": "0961cc00-84a9-552b-ac67-5899e176fedb",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "Mean close",
+            "expression": "AVERAGE(Quotes[Adjusted close])",
+            "description": "Mean adjusted close. Filter one ticker and trend to inspect a single series.",
+            "formatString": "\"$\"#,0.00",
+            "lineageTag": "f31eb328-82c0-5fbc-b15f-6b1a7df82601",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "SMA 10",
+            "expression": "AVERAGE(Quotes[Short average])",
+            "description": "Mean of precomputed ten-session averages. At one session per path this returns the agent value.",
+            "formatString": "\"$\"#,0.00",
+            "lineageTag": "adbd6f95-6bee-5e11-a25e-7cdfc442a66b",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "SMA 20",
+            "expression": "AVERAGE(Quotes[Long average])",
+            "description": "Mean of precomputed twenty-session averages.",
+            "formatString": "\"$\"#,0.00",
+            "lineageTag": "6a9f239d-53c1-5264-b13f-b2dc0469652e",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "RSI 14",
+            "expression": "AVERAGE(Quotes[RSI value])",
+            "description": "Average of the agent’s 14-change Wilder RSI values. The underlying lookback includes warm-up sessions.",
+            "formatString": "#,0.0",
+            "lineageTag": "d4b9230a-3b4c-533d-b3cb-3c1aaf9556c8",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "Mean spread",
+            "expression": "[SMA 10] - [SMA 20]",
+            "description": "Difference between the short and long averages.",
+            "formatString": "\"$\"#,0.00",
+            "lineageTag": "4e12ff4d-bb7d-58b5-9465-288db2c0c69f",
+            "displayFolder": "Analysis"
+          },
+          {
+            "name": "Rule mismatches",
+            "expression": "COALESCE(SUMX(Quotes, VAR Strength = Quotes[RSI value] VAR FastMA = Quotes[Short average] VAR SlowMA = Quotes[Long average] VAR ExpectedLabel = SWITCH(TRUE(), FastMA > SlowMA && Strength > 50 && Strength < 70, \"BUY\", FastMA < SlowMA && Strength > 30 && Strength < 50, \"SELL\", \"HOLD\") RETURN IF(Quotes[Signal] = ExpectedLabel, 0, 1)), 0)",
+            "description": "Recomputes the decision in DAX and counts disagreement with the Python workflow.",
+            "formatString": "#,0",
+            "lineageTag": "85fe400e-4f5b-5a48-8dfb-af8c01d1bd1d",
+            "displayFolder": "Analysis"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "634d8626-50f0-56be-9a16-0b40b9a290ab",
+        "fromTable": "Quotes",
+        "fromColumn": "TickerKey FK",
+        "toTable": "Instruments",
+        "toColumn": "TickerKey",
+        "crossFilteringBehavior": "oneDirection",
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "45fa9702-2453-5714-85e6-047df7538f84",
+        "fromTable": "Quotes",
+        "fromColumn": "TrendKey FK",
+        "toTable": "Trends",
+        "toColumn": "TrendKey",
+        "crossFilteringBehavior": "oneDirection",
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      },
+      {
+        "name": "99bfbea2-fee2-5e4a-b4dd-8693394d0c7f",
+        "fromTable": "Quotes",
+        "fromColumn": "SessionKey FK",
+        "toTable": "Sessions",
+        "toColumn": "SessionKey",
+        "crossFilteringBehavior": "oneDirection",
+        "fromCardinality": "many",
+        "toCardinality": "one"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}
