@@ -1,0 +1,11 @@
+function lines(){return metric==='RSI'?[['RSI 14',series.map(r=>r.rsi14),'#6053ae']]:[['Close','close','#6053ae'],['SMA 10','sma10','#008071'],['SMA 20','sma20','#c96a1a']].map(([title,k,color])=>[title,series.map(r=>r[k]),color])}
+function render(r){
+ const cash=v=>'$'+fmt(v,2),gap=r.sma10-r.sma20,delta=(r.close/series[0].close-1)*100
+ const path=series.slice(0,cursor+1),flips=path.filter((v,i)=>i&&v.signal!==path[i-1].signal).length
+ $('stats').innerHTML=tile('Adjusted close',cash(r.close),(delta>0?'+':'')+fmt(delta,2)+'% since chart start')+tile('10-day average',cash(r.sma10),'Short trend')+tile('20-day average',cash(r.sma20),'Longer trend')+tile('Wilder RSI',fmt(r.rsi14,2),'14-session momentum')
+ $('meaning').innerHTML='<div class="eyebrow">'+r.symbol+' · Simulated signal</div><div class="big">'+r.signal+'</div><p>'+r.reason+'</p><hr><div class="eyebrow">Why this result?</div><p>The short average is '+cash(Math.abs(gap))+' '+(gap>0?'above':'below')+' the longer average. RSI is '+fmt(r.rsi14,2)+'. The agent used '+r.sessions+' weekday closes in a 60-calendar-day window.</p><p>'+flips+' signal changes since the first visible session.</p>'
+ $('comparison').innerHTML='<h2>Compare market scenarios</h2><p>Same fictional ticker on '+r.date+'. Only the simulated trend changes.</p>'+table(['Trend','Close','RSI','Signal'],variants(r).map(x=>[x.scenario,cash(x.close),fmt(x.rsi14,2),'<span class="pill">'+x.signal+'</span>']))+'<p>Each point uses only closes available through that date. The chart displays 40 observations with earlier prices for indicator warm-up.</p>'
+ $('why').innerHTML='<h2>What the stock agent adds</h2><p>The agent applies one repeatable calculation across tickers. Comparing the averages shows trend direction. RSI helps flag cases where momentum conflicts with the trend.</p><p><b>BUY</b> when SMA10 exceeds SMA20 and 50 &lt; RSI &lt; 70.<br><b>SELL</b> when SMA10 is below SMA20 and 30 &lt; RSI &lt; 50.<br><b>HOLD</b> otherwise, including the boundaries.</p><div class="note">Educational simulation. These signals have no demonstrated predictive value. The mock series omit real exchange holidays, fees and news.</div>'
+ $('all').innerHTML=table(['Date','Close','SMA10','SMA20','RSI','Signal'],series.map(x=>[x.date,cash(x.close),cash(x.sma10),cash(x.sma20),fmt(x.rsi14,2),x.signal]))
+}
+start()

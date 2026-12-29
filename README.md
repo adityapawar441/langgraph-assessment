@@ -1,5 +1,13 @@
 # LangGraph assessment
 
+[**Weather dashboard**](https://adityapawar441.github.io/langgraph-assessment/) · [**Stock dashboard**](https://adityapawar441.github.io/langgraph-assessment/stocks.html)
+
+The dashboards replay outputs of the two LangGraph workflows using simulated inputs. They require no credentials or backend. Run `python build_dashboards.py` in the project environment to regenerate the browser files. The generation script replaces network calls with deterministic fixtures and checks output counts and signal coverage.
+
+- Weather compares 24 hours across four cities and three scenarios. Switch units, change the hour and compare wind and temperature. The location and weather readings are simulated.
+- Stocks compares three fictional tickers across three trends and 40 displayed sessions per trend. Earlier prices initialize the indicators. The slider shows why the workflow changes its signal or holds it steady.
+- Open `docs/index.html` or `docs/stocks.html` locally. Each view supports CSV downloads and includes the underlying report. Publish the docs directory with GitHub Pages.
+
 **Aditya Pawar** · Two Python workflows with executed notebooks, live provider checks and offline regression tests.
 
 | Assignment | Demonstration | Code |
