@@ -3,9 +3,9 @@
   "name": "cabde7d4f39950098175",
   "position": {
     "x": 18,
-    "y": 334,
-    "width": 594,
-    "height": 359,
+    "y": 284,
+    "width": 930,
+    "height": 316,
     "z": 10000,
     "tabOrder": 10000
   },
@@ -100,7 +100,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Close and moving averages in simulated USD'"
+                  "Value": "'Closing price and moving averages'"
                 }
               }
             },
@@ -158,6 +158,13 @@
                   "Value": "'Top'"
                 }
               }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -171,6 +178,13 @@
                   "Value": "true"
                 }
               }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -182,6 +196,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

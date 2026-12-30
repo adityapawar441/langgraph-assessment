@@ -7,6 +7,7 @@ Open the PBIP file from the extracted folder in Power BI Desktop. Choose Home â†
 The stock graph in build_dashboards.py consumes synthetic adjusted prices. Python computes rolling averages and Wilder RSI before report filters are applied. This preserves the history that would be lost if a one-day selection were used to calculate the moving averages. DAX evaluates the decision rule independently.
 
 1. Check 360 signals with filters cleared, split into 144 BUY, 72 HOLD and 144 SELL.
+   Select a segment of the signal ring to compare tickers. Select it again to clear the filter.
 2. Select ALFA and Rising on page 2. Inspect the moving averages and change the trend to Falling.
 3. Check Rule mismatches for each path. The target is zero. A correct implementation of illustrative thresholds is not evidence of profitability. The example has no exchange holiday calendar or transaction costs.
 

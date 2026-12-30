@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
   "name": "588e57978c8c54619719",
   "position": {
-    "x": 624,
-    "y": 334,
-    "width": 798,
-    "height": 359,
-    "z": 11000,
-    "tabOrder": 11000
+    "x": 492,
+    "y": 612,
+    "width": 930,
+    "height": 272,
+    "z": 13000,
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "tableEx",
@@ -100,7 +100,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Agent decisions by session'"
+                  "Value": "'Daily prices, indicators and signals'"
                 }
               }
             },

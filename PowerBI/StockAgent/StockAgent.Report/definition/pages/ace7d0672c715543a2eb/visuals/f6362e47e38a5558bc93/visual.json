@@ -5,7 +5,7 @@
     "x": 18,
     "y": 14,
     "width": 1404,
-    "height": 90,
+    "height": 62,
     "z": 1000,
     "tabOrder": 1000
   },
@@ -97,24 +97,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Stock agent   /   Trend and momentum",
+                    "value": "STOCK AGENT    /    01   Signals and momentum        |        SIMULATED DATA",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "22pt",
+                      "fontSize": "18pt",
                       "fontWeight": "bold",
-                      "color": "#FFFFFF"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "MOCK DATA     •     Three fictional tickers and three price paths. Explore 40 sessions per path, each with a 60-calendar-day lookback.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "fontWeight": "normal",
                       "color": "#FFFFFF"
                     }
                   }

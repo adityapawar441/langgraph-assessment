@@ -5,7 +5,7 @@
     "x": 18,
     "y": 14,
     "width": 1404,
-    "height": 90,
+    "height": 62,
     "z": 1000,
     "tabOrder": 1000
   },
@@ -97,24 +97,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Stock agent   /   Check the calculations",
+                    "value": "STOCK AGENT    /    02   Prices and moving averages        |        SIMULATED DATA",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "22pt",
+                      "fontSize": "18pt",
                       "fontWeight": "bold",
-                      "color": "#FFFFFF"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "MOCK DATA     •     Select one ticker and one trend for a single price path. With multiple paths selected the chart displays averages.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "fontWeight": "normal",
                       "color": "#FFFFFF"
                     }
                   }
